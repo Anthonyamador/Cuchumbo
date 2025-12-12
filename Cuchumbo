@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuchumbo Navideño Aleatorio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      max-width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      background: #d62828;
+      color: white;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #2b2b2b;
+    }
+    #generar {
+      background: #0077b6;
+      margin-top: 15px;
+    }
+    input {
+      padding:10px; 
+      width:90%; 
+      border-radius:8px; 
+      border:1px solid #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>🎁 Cuchumbo Navideño Aleatorio 🎄</h2>
+    <p>Ingresa tu nombre y presiona el botón para ver a quién te tocó.</p>
+    <input type="text" id="nombre" placeholder="Tu nombre" />
+    <button id="sortearBtn">Ver mi regalo</button>
+    <button id="generar">Generar Sorteo Aleatorio</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const nombres = [
+      "Anthony Amador",
+      "Isabel Amador",
+      "Keidy Amador",
+      "Leydi",
+      "Alexander Ochoa",
+      "Alexander Rivera",
+      "Edilberto Amador"
+    ];
+
+    let asignaciones = {};
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function generarAsignaciones() {
+      const copia = [...nombres];
+      const mezclados = shuffle(copia);
+      asignaciones = {};
+      for (let i = 0; i < mezclados.length; i++) {
+        asignaciones[mezclados[i]] = mezclados[(i + 1) % mezclados.length];
+      }
+      alert("✅ Sorteo generado aleatoriamente. Ahora puedes ver tu regalo.");
+    }
+
+    function sortear() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const resultado = document.getElementById("resultado");
+
+      if (!asignaciones[nombre]) {
+        resultado.innerHTML = "❌ Nombre no encontrado. Escríbelo exactamente como aparece en la lista.";
+        return;
+      }
+
+      resultado.innerHTML = `🎄 Te tocó: <strong>${asignaciones[nombre]}</strong>`;
+    }
+
+    document.getElementById("sortearBtn").addEventListener("click", sortear);
+    document.getElementById("generar").addEventListener("click", generarAsignaciones);
+  </script>
+</body>
+</html>
